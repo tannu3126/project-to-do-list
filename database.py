@@ -2,7 +2,12 @@ import sqlite3
 import os
 
 # Define the database file name
-DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'todo.db')
+# On serverless platforms like Vercel, the root directory is read-only.
+# We redirect writing database file to '/tmp' when running in Vercel environment.
+if os.environ.get('VERCEL') == '1':
+    DB_FILE = '/tmp/todo.db'
+else:
+    DB_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'todo.db')
 
 def get_db_connection():
     """
